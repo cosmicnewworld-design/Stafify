@@ -1,0 +1,170 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Skill Hub - Find Local Talent</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        /* Basic Card Reset */
+        .card-link {
+            text-decoration: none;
+            color: inherit; /* Inherit text color from parent */
+            display: block; /* Make the link a block to fill the container */
+        }
+
+        .search-controls { display: flex; gap: 1rem; align-items: center; margin-top: 1rem; }
+        .portfolio-gallery { display: flex; gap: 0.5rem; margin-top: 0.5rem; }
+        .portfolio-gallery img { width: 80px; height: 80px; object-fit: cover; border-radius: 4px; border: 1px solid #ddd; cursor: pointer; }
+        .lightbox-modal { display: none; position: fixed; z-index: 1000; left: 0; top: 0; width: 100%; height: 100%; overflow: auto; background-color: rgba(0,0,0,0.85); }
+        .lightbox-content { margin: auto; display: block; width: 80%; max-width: 700px; position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); }
+        .lightbox-close { position: absolute; top: 15px; right: 35px; color: #f1f1f1; font-size: 40px; font-weight: bold; cursor: pointer; }
+        .verified-badge { color: #007bff; font-weight: bold; font-size: 0.9rem; margin-left: 0.5rem; }
+        .rating-info { display: flex; align-items: center; margin: 0.5rem 0; }
+        .rating-stars { color: #ffc107; font-size: 1.1rem; }
+        .review-count { font-size: 0.85rem; color: #6c757d; margin-left: 0.5rem; }
+    </style>
+</head>
+<body>
+    <div id="nav-container"></div>
+
+    <main>
+        <section class="search-bar">
+            <h2>Find the Right Talent in Your Area</h2>
+            <form id="search-form">
+                <input type="text" id="category-search" name="category" placeholder="Kaam (e.g., Plumber, Cook)">
+                <input type="text" id="city-search" name="city" placeholder="Sheher (e.g., Delhi, Lucknow)">
+                <button type="submit">Search</button>
+            </form>
+            <div class="search-controls">
+                 <label for="sort-by">Sort By:</label>
+                 <select id="sort-by" name="sort-by">
+                    <option value="default">Default</option>
+                    <option value="rating_desc">Highest Rated</option>
+                    <option value="exp_desc">Most Experienced</option>
+                    <option value="exp_asc">Least Experienced</option>
+                </select>
+            </div>
+        </section>
+
+        <section id="talent-results">
+            <h3>Available Talent</h3>
+            <div id="talent-list" class="grid-container"></div>
+        </section>
+    </main>
+
+    <div id="footer-container"></div>
+
+    <div id="lightbox-modal" class="lightbox-modal">
+        <span class="lightbox-close">&times;</span>
+        <img class="lightbox-content" id="lightbox-img">
+    </div>
+
+    <script src="nav.js"></script>
+    <script src="footer.js"></script>
+    <script>
+        let allTalents = [];
+        const talentList = document.getElementById('talent-list');
+        const searchForm = document.getElementById('search-form');
+        const sortBy = document.getElementById('sort-by');
+        const lightboxModal = document.getElementById('lightbox-modal');
+        const lightboxImg = document.getElementById('lightbox-img');
+        const closeBtn = document.querySelector('.lightbox-close');
+
+        const renderStars = (rating) => '★'.repeat(Math.round(rating)) + '☆'.repeat(5 - Math.round(rating));
+        
+        const renderTalents = () => {
+            let sortedTalents = [...allTalents];
+            const sortValue = sortBy.value;
+
+            if (sortValue === 'exp_desc') sortedTalents.sort((a, b) => (b.experience || 0) - (a.experience || 0));
+            else if (sortValue === 'exp_asc') sortedTalents.sort((a, b) => (a.experience || 0) - (b.experience || 0));
+            else if (sortValue === 'rating_desc') sortedTalents.sort((a, b) => (b.rating || 0) - (a.rating || 0));
+
+            talentList.innerHTML = '';
+
+            if (sortedTalents.length === 0) {
+                talentList.innerHTML = '<p>No talent found.</p>';
+                return;
+            }
+
+            sortedTalents.forEach(talent => {
+                const card = document.createElement('div');
+                card.className = 'card';
+
+                const verifiedBadge = talent.isVerified ? `<span class="verified-badge">✓ Verified</span>` : '';
+                const portfolioHTML = talent.portfolio && talent.portfolio.length > 0 
+                    ? `<div class="portfolio-gallery">${talent.portfolio.map(imgSrc => `<img src="${imgSrc}" alt="${talent.name}\'s work" class="portfolio-thumb">`).join('')}</div>` 
+                    : '';
+                
+                const starRating = renderStars(talent.rating);
+                
+                // The entire card content is wrapped in a link
+                card.innerHTML = `
+                    <a href="/talent-profile.html?id=${talent.id}" class="card-link">
+                        <h4>${talent.name}${verifiedBadge}</h4>
+                        <div class="rating-info">
+                            <span class="rating-stars">${starRating}</span>
+                            <span class="review-count">(${talent.reviewCount} reviews)</span>
+                        </div>
+                        <p><strong>Category:</strong> ${talent.category}</p>
+                        <p><strong>City:</strong> ${talent.city}</p>
+                        <p><strong>Experience:</strong> ${talent.experience !== undefined ? `${talent.experience} years` : 'N/A'}</p>
+                        <p>${talent.description}</p>
+                    </a>
+                    ${portfolioHTML}
+                `;
+                talentList.appendChild(card);
+            });
+        };
+
+        const fetchTalents = async () => {
+            const category = document.getElementById('category-search').value;
+            const city = document.getElementById('city-search').value;
+            talentList.innerHTML = '<p>Loading...</p>';
+
+            try {
+                let url = '/api/talent';
+                const params = new URLSearchParams();
+                if (category) params.append('category', category);
+                if (city) params.append('city', city);
+                if (params.toString()) url += `?${params.toString()}`;
+
+                const response = await fetch(url);
+                if (!response.ok) throw new Error('Network error');
+                let talents = await response.json();
+
+                const placeholderImages = ['https://via.placeholder.com/150/8a2be2/ffffff?text=Work1', 'https://via.placeholder.com/150/dc143c/ffffff?text=Work2', 'https://via.placeholder.com/150/20b2aa/ffffff?text=Work3'];
+
+                allTalents = talents.map((talent, index) => ({
+                    ...talent,
+                    id: index,
+                    isVerified: talent.experience > 4 || index % 2 === 0,
+                    portfolio: ['beauty', 'events', 'repair'].includes(talent.category) ? placeholderImages : [],
+                    rating: (3.5 + ((index * 7) % 15) / 10).toFixed(1),
+                    reviewCount: (index * 3 + 5)
+                }));
+                
+                renderTalents();
+            } catch (error) {
+                talentList.innerHTML = `<p>Error: ${error.message}</p>`;
+            }
+        };
+
+        searchForm.addEventListener('submit', e => { e.preventDefault(); fetchTalents(); });
+        sortBy.addEventListener('change', renderTalents);
+        talentList.addEventListener('click', e => {
+            // Prevent link navigation if a portfolio image is clicked
+            if (e.target.tagName === 'IMG' && e.target.classList.contains('portfolio-thumb')) {
+                e.preventDefault();
+                lightboxModal.style.display = 'block';
+                lightboxImg.src = e.target.src.replace('150', '600');
+            }
+        });
+        closeBtn.onclick = () => { lightboxModal.style.display = "none"; };
+
+        document.addEventListener('DOMContentLoaded', fetchTalents);
+    </script>
+</body>
+</html>

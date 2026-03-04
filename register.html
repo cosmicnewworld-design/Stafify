@@ -1,0 +1,125 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register - Hunar Hub</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .auth-container {
+            max-width: 400px;
+            margin: 4rem auto;
+            padding: 2rem;
+            background: #fff;
+            border-radius: 8px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+            text-align: center;
+        }
+        .auth-container h2 { margin-bottom: 1.5rem; }
+        .auth-container input, .auth-container select {
+            width: 100%;
+            padding: 0.75rem;
+            margin-bottom: 1rem;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+        }
+        .auth-container button {
+            width: 100%;
+            padding: 0.85rem;
+            border: none;
+            border-radius: 5px;
+            background: #28a745;
+            color: white;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+        .auth-container button:hover { background: #218838; }
+        .auth-container button:disabled { background: #a0a0a0; cursor: not-allowed; }
+        #auth-message { margin-top: 1rem; color: red; }
+        .login-link { margin-top: 1.5rem; }
+        .login-link a { color: #007bff; text-decoration: none; }
+        .login-link a:hover { text-decoration: underline; }
+    </style>
+</head>
+<body>
+    <div id="nav-container"></div>
+
+    <main>
+        <div class="auth-container">
+            <h2>Create Your Account</h2>
+            <form id="register-form">
+                <input type="email" id="email" placeholder="Email Address" required>
+                <input type="password" id="password" placeholder="Password" required>
+                <select id="userType" required>
+                    <option value="" disabled selected>Select account type</option>
+                    <option value="talent">Talent (I have a skill)</option>
+                    <option value="employer">Employer (I need a skill)</option>
+                </select>
+                <button type="submit" id="register-btn">Register</button>
+                <p id="auth-message"></p>
+            </form>
+            <div class="login-link">
+                <p>Already have an account? <a href="/login.html">Login here</a></p>
+            </div>
+        </div>
+    </main>
+
+    <div id="footer-container"></div>
+
+    <script src="nav.js"></script>
+    <script src="footer.js"></script>
+    <script>
+        document.getElementById('register-form').addEventListener('submit', function(event) {
+            event.preventDefault();
+
+            const email = document.getElementById('email').value;
+            const password = document.getElementById('password').value;
+            const userType = document.getElementById('userType').value;
+            const messageEl = document.getElementById('auth-message');
+            const registerBtn = document.getElementById('register-btn');
+
+            if (!email || !password || !userType) {
+                messageEl.textContent = "Please fill in all fields.";
+                return;
+            }
+
+            messageEl.textContent = "Creating your account...";
+            messageEl.style.color = "#333";
+            registerBtn.disabled = true;
+            registerBtn.textContent = "Please wait...";
+
+            fetch('/api/register', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify({ email, password, userType })
+            })
+            .then(response => response.json().then(data => ({ status: response.status, body: data })))
+            .then(({ status, body }) => {
+                if (status === 201) {
+                    messageEl.textContent = 'Registration successful! Redirecting to login...';
+                    messageEl.style.color = 'green';
+                    setTimeout(() => {
+                        window.location.href = "/login.html";
+                    }, 2000); // Wait 2 seconds before redirecting
+                } else {
+                    messageEl.textContent = body.message || 'Registration failed!';
+                    messageEl.style.color = 'red';
+                    registerBtn.disabled = false;
+                    registerBtn.textContent = 'Register';
+                }
+            })
+            .catch(error => {
+                console.error('Registration error:', error);
+                messageEl.textContent = 'An error occurred. Please try again later.';
+                messageEl.style.color = 'red';
+                registerBtn.disabled = false;
+                registerBtn.textContent = 'Register';
+            });
+        });
+    </script>
+</body>
+</html>

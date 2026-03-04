@@ -1,0 +1,48 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hunar Hub - Find Local Talent in India</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="nav-container"></div>
+
+    <main>
+        <section class="hero">
+            <h2>Empowering India's Talent, Locally.</h2>
+            <div class="search-container">
+                <input type="text" id="skill-search-home" placeholder="Search for any skill (e.g., tailoring, makeup, plumbing)">
+                <button id="search-btn-home">Search</button>
+            </div>
+        </section>
+
+        <section class="featured-skills">
+            <h3>Popular Services</h3>
+            <div class="skills-grid">
+                <a href="skill-hub.html?search=tailoring" class="skill-card">Silayi (Tailoring)</a>
+                <a href="skill-hub.html?search=makeup" class="skill-card">Makeup Artist</a>
+                <a href="skill-hub.html?search=mehendi" class="skill-card">Mehendi Artist</a>
+                <a href="skill-hub.html?search=plumber" class="skill-card">Plumber</a>
+                <a href="skill-hub.html?search=electrician" class="skill-card">Electrician</a>
+                <a href="skill-hub.html?search=painter" class="skill-card">Painter</a>
+            </div>
+        </section>
+    </main>
+
+    <div id="footer-container"></div>
+
+    <script src="nav.js"></script>
+    <script src="footer.js"></script>
+    <script>
+        document.getElementById('search-btn-home').addEventListener('click', () => {
+            const query = document.getElementById('skill-search-home').value;
+            if (query) {
+                window.location.href = `skill-hub.html?search=${encodeURIComponent(query)}`;
+            }
+        });
+    </script>
+</body>
+</html>

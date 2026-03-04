@@ -1,0 +1,21 @@
+{
+  "name": "stafify",
+  "version": "1.0.0",
+  "description": "A platform to connect local talent with customers.",
+  "main": "server.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "dev": "node server.js"
+  },
+  "keywords": [
+    "talent",
+    "local",
+    "services"
+  ],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "express": "^4.19.2",
+    "firebase-admin": "^13.6.1"
+  }
+}

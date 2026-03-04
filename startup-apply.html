@@ -1,0 +1,99 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Startup Hub - Apply for Incubation - Hunar Hub</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="nav-container"></div>
+
+    <main>
+        <section class="registration-form">
+            <h2>Have a Startup Idea?</h2>
+            <p>Tell us about your vision. We can help you with funding, mentorship, or finding the right partners.</p>
+            <form id="startup-form">
+                <label for="name">Your Name:</label>
+                <input type="text" id="name" name="name" required>
+
+                <label for="email">Contact Email:</label>
+                <input type="email" id="email" name="email" required>
+
+                <label for="idea-name">Startup/Idea Name:</label>
+                <input type="text" id="idea-name" name="ideaName" required>
+
+                <label for="pitch">Your Idea (The Pitch):</label>
+                <textarea id="pitch" name="pitch" rows="5" placeholder="Describe your product or service and the problem it solves." required></textarea>
+
+                <label>What kind of support do you need?</label>
+                <div class="checkbox-group">
+                    <input type="checkbox" id="funding" name="support" value="funding">
+                    <label for="funding">Funding</label>
+                </div>
+                <div class="checkbox-group">
+                    <input type="checkbox" id="mentorship" name="support" value="mentorship">
+                    <label for="mentorship">Mentorship</label>
+                </div>
+                <div class="checkbox-group">
+                    <input type="checkbox" id="cofounder" name="support" value="cofounder">
+                    <label for="cofounder">Find a Co-founder</label>
+                </div>
+                 <div class="checkbox-group">
+                    <input type="checkbox" id="other" name="support" value="other">
+                    <label for="other">Other</label>
+                </div>
+
+                <button type="submit">Submit Application</button>
+                <p id="form-message" style="margin-top: 1rem;"></p>
+            </form>
+        </section>
+    </main>
+
+    <div id="footer-container"></div>
+
+    <script src="nav.js"></script>
+    <script src="footer.js"></script>
+    <script>
+        document.getElementById('startup-form').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const form = e.target;
+            const formData = new FormData(form);
+            const messageElement = document.getElementById('form-message');
+
+            const supportNeeds = Array.from(formData.getAll('support'));
+
+            const data = {
+                name: formData.get('name'),
+                email: formData.get('email'),
+                ideaName: formData.get('ideaName'),
+                pitch: formData.get('pitch'),
+                supportNeeds: supportNeeds
+            };
+
+            try {
+                const response = await fetch('/api/startup/apply', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(data)
+                });
+
+                const result = await response.json();
+
+                if (response.ok) {
+                    messageElement.textContent = 'Application submitted successfully! We will get in touch with you soon.';
+                    messageElement.style.color = 'green';
+                    form.reset();
+                } else {
+                    messageElement.textContent = `Error: ${result.message}`;
+                    messageElement.style.color = 'red';
+                }
+            } catch (error) {
+                messageElement.textContent = 'An unexpected error occurred. Please try again.';
+                messageElement.style.color = 'red';
+            }
+        });
+    </script>
+</body>
+</html>

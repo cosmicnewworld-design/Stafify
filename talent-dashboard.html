@@ -1,0 +1,102 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' https://via.placeholder.com; style-src 'self' 'unsafe-inline'; script-src 'self';">
+    <title>My Dashboard - Hunar Hub</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .dashboard-grid { display: grid; grid-template-columns: 1fr; gap: 2rem; }
+        @media (min-width: 992px) { .dashboard-grid { grid-template-columns: 1fr 1fr; } }
+
+        .card { background: #fff; padding: 1.5rem; border-radius: 8px; box-shadow: 0 2px 4px rgba(0,0,0,0.1); margin-bottom: 2rem; }
+        .card h3 { margin-top: 0; border-bottom: 2px solid #eee; padding-bottom: 0.5rem; }
+
+        /* Form and button styles */
+        #update-form label, #upload-form label { display: block; margin-bottom: 0.5rem; font-weight: bold; }
+        #update-form input, #update-form textarea, #upload-form input { width: 100%; padding: 0.75rem; border: 1px solid #ccc; border-radius: 5px; margin-bottom: 1rem; }
+        #update-form button, #upload-form button { width: 100%; padding: 0.75rem; color: white; border: none; border-radius: 5px; cursor: pointer; }
+        #update-form button { background: #007bff; }
+        #upload-form button { background: #28a745; }
+        
+        /* Portfolio styles */
+        .portfolio-manage-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); gap: 1rem; margin-bottom: 1.5rem; }
+        .portfolio-item { position: relative; }
+        .portfolio-item img { width: 100%; height: 120px; object-fit: cover; border-radius: 8px; }
+        .delete-btn { position: absolute; top: 5px; right: 5px; background: rgba(0,0,0,0.6); color: white; border: none; border-radius: 50%; width: 24px; height: 24px; cursor: pointer; }
+    
+        /* Review and Booking Card Styles */
+        .review-card, .booking-card { border: 1px solid #e0e0e0; padding: 1rem; border-radius: 8px; margin-bottom: 1rem; }
+        .rating-stars { color: #ffc107; }
+        .booking-status { font-weight: bold; padding: 0.25rem 0.5rem; border-radius: 4px; color: white; }
+        .status-pending { background-color: #ffc107; color: #333; }
+        .status-confirmed { background-color: #28a745; }
+        .status-declined { background-color: #dc3545; }
+        .booking-actions { margin-top: 1rem; display: flex; gap: 0.5rem; }
+        .booking-actions button { border: none; padding: 0.5rem 1rem; border-radius: 5px; cursor: pointer; color: white; }
+        .accept-btn { background-color: #28a745; }
+        .decline-btn { background-color: #dc3545; }
+
+        #bookings-list-container, #reviews-list-container { max-height: 400px; overflow-y: auto; padding-right: 10px;}
+    </style>
+</head>
+<body>
+    <div id="nav-container"></div>
+    <main>
+        <section>
+            <h2 id="welcome-heading">Welcome...</h2>
+            <div class="dashboard-grid">
+                
+                <!-- Left Column -->
+                <div>
+                    <div class="card">
+                        <h3>My Bookings</h3>
+                        <div id="bookings-list-container"><p>Loading bookings...</p></div>
+                    </div>
+                    <div class="card">
+                        <h3>My Reviews</h3>
+                        <div id="reviews-list-container"><p>Loading reviews...</p></div>
+                    </div>
+                </div>
+
+                <!-- Right Column -->
+                 <div>
+                    <div class="card">
+                        <h3>Update Your Profile</h3>
+                        <form id="update-form">
+                            <label for="city">City:</label>
+                            <input type="text" id="city">
+                            <label for="experience">Years of Experience:</label>
+                            <input type="number" id="experience">
+                            <label for="description">About Me:</label>
+                            <textarea id="description" rows="4"></textarea>
+                            <button type="submit">Update Profile</button>
+                            <p id="update-message" style="margin-top: 1rem; color: green;"></p>
+                        </form>
+                    </div>
+                    <div class="card">
+                        <h3>Manage Your Portfolio</h3>
+                        <div id="portfolio-grid-container"><p>Loading portfolio...</p></div>
+                        <form id="upload-form">
+                            <label for="portfolio-upload">Upload New Image:</label>
+                            <input type="file" id="portfolio-upload" accept="image/*">
+                            <button type="submit">Upload</button>
+                            <p id="upload-message" style="margin-top: 1rem; color: green;"></p>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <div id="footer-container"></div>
+
+    <!-- Scripts -->
+    <script src="nav.js"></script>
+    <script src="footer.js"></script>
+    <script src="talent-dashboard.js"></script> <!-- All logic is now in this file -->
+
+</body>
+</html>

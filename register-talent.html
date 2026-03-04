@@ -1,0 +1,76 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register as Talent - Hunar Hub</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .auth-container { max-width: 500px; margin: 3rem auto; padding: 2rem; background: #fff; border-radius: 8px; box-shadow: 0 4px 10px rgba(0,0,0,0.1); }
+        .auth-container h2 { text-align: center; margin-bottom: 1.5rem; }
+        .auth-container input, .auth-container select, .auth-container textarea { width: 100%; padding: 0.75rem; margin-bottom: 1rem; border: 1px solid #ccc; border-radius: 5px; }
+        .auth-container button { width: 100%; padding: 0.85rem; border: none; border-radius: 5px; background: #28a745; color: white; font-size: 1.1rem; cursor: pointer; }
+        .auth-container button:hover { background: #218838; }
+        .auth-container button:disabled { background: #a0a0a0; }
+        #auth-message { margin-top: 1rem; color: red; text-align: center; }
+    </style>
+</head>
+<body>
+    <div id="nav-container"></div>
+    <main>
+        <div class="auth-container">
+            <h2>Create Your Talent Profile</h2>
+            <form id="register-form">
+                <input type="text" id="name" placeholder="Full Name" required>
+                <input type="email" id="email" placeholder="Email Address" required>
+                <input type="password" id="password" placeholder="Create Password" required>
+                <select id="category" required>
+                    <option value="" disabled selected>Select Your Skill Category</option>
+                    <option value="Graphic Design">Graphic Design</option>
+                    <option value="Web Development">Web Development</option>
+                    <option value="Content Writing">Content Writing</option>
+                    <option value="Beauty & Wellness">Beauty & Wellness</option>
+                    <option value="Home Services">Home Services</option>
+                </select>
+                <textarea id="description" placeholder="Describe your skills and experience" rows="4"></textarea>
+                <button type="submit" id="register-btn">Create Account</button>
+                <p id="auth-message"></p>
+            </form>
+        </div>
+    </main>
+
+    <div id="footer-container"></div>
+    <script src="nav.js"></script>
+    <script src="footer.js"></script>
+    <script>
+        document.getElementById('register-form').addEventListener('submit', function(event) {
+            event.preventDefault();
+
+            const name = document.getElementById('name').value;
+            const email = document.getElementById('email').value;
+            const password = document.getElementById('password').value;
+            const category = document.getElementById('category').value;
+            const messageEl = document.getElementById('auth-message');
+            const registerBtn = document.getElementById('register-btn');
+
+            if (!name || !email || !password || !category) {
+                messageEl.textContent = "Please fill all required fields.";
+                return;
+            }
+
+            // --- Simulate Secure Registration Flow ---
+            messageEl.textContent = "Creating your account securely...";
+            messageEl.style.color = "#333";
+            registerBtn.disabled = true;
+            registerBtn.textContent = "Please wait...";
+
+            setTimeout(() => {
+                console.log(`Simulated registration for: ${name}`);
+                // Redirect to dashboard, simulating an automatic login after registration
+                window.location.href = "/talent-dashboard.html";
+            }, 1500);
+        });
+    </script>
+</body>
+</html>

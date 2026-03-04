@@ -1,0 +1,26 @@
+[
+  {
+    "name": "Ramesh Kumar",
+    "email": "ramesh.k@example.com",
+    "password": "password123",
+    "phone": "9876543210",
+    "service": "Electrician",
+    "experience": "5",
+    "city": "Jaipur",
+    "pincode": "302001",
+    "skills": "Expert in house wiring and appliance repair.",
+    "videoPath": null,
+    "ratings": [
+      {
+        "employerId": "emp_1",
+        "rating": 5,
+        "review": "Excellent work, very professional."
+      },
+      {
+        "employerId": "emp_2",
+        "rating": 4,
+        "review": "Good service, but arrived a bit late."
+      }
+    ]
+  }
+]

@@ -1,0 +1,77 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us - Hunar Hub</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="nav-container"></div>
+
+    <main>
+        <section class="registration-form">
+            <h2>Get in Touch</h2>
+            <p>Have a question or feedback? Fill out the form below to contact our team.</p>
+            <form id="contact-form">
+                <label for="name">Your Name:</label>
+                <input type="text" id="name" name="name" required>
+
+                <label for="email">Your Email:</label>
+                <input type="email" id="email" name="email" required>
+
+                <label for="subject">Subject:</label>
+                <input type="text" id="subject" name="subject" required>
+
+                <label for="message">Message:</label>
+                <textarea id="message" name="message" rows="6" required></textarea>
+
+                <button type="submit">Send Message</button>
+                <p id="form-message" style="margin-top: 1rem;"></p>
+            </form>
+        </section>
+    </main>
+
+    <div id="footer-container"></div>
+
+    <script src="nav.js"></script>
+    <script src="footer.js"></script>
+    <script>
+        document.getElementById('contact-form').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const form = e.target;
+            const formData = new FormData(form);
+            const messageElement = document.getElementById('form-message');
+
+            const data = {
+                name: formData.get('name'),
+                email: formData.get('email'),
+                subject: formData.get('subject'),
+                message: formData.get('message'),
+            };
+
+            try {
+                const response = await fetch('/api/contact', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(data)
+                });
+
+                const result = await response.json();
+
+                if (response.ok) {
+                    messageElement.textContent = 'Your message has been sent successfully! We will get back to you shortly.';
+                    messageElement.style.color = 'green';
+                    form.reset();
+                } else {
+                    throw new Error(result.message || 'An error occurred.');
+                }
+            } catch (error) {
+                messageElement.textContent = `Error: ${error.message}`;
+                messageElement.style.color = 'red';
+            }
+        });
+    </script>
+</body>
+</html>
