@@ -7,34 +7,10 @@
     <title>Login - Hunar Hub</title>
     <link rel="stylesheet" href="style.css">
     <style>
-        .auth-container {
-            max-width: 400px;
-            margin: 4rem auto;
-            padding: 2rem;
-            background: #fff;
-            border-radius: 8px;
-            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
-            text-align: center;
-        }
+        .auth-container { max-width: 400px; margin: 4rem auto; padding: 2rem; background: #fff; border-radius: 8px; box-shadow: 0 4px 10px rgba(0,0,0,0.1); text-align: center; }
         .auth-container h2 { margin-bottom: 1.5rem; }
-        .auth-container input {
-            width: 100%;
-            padding: 0.75rem;
-            margin-bottom: 1rem;
-            border: 1px solid #ccc;
-            border-radius: 5px;
-        }
-        .auth-container button {
-            width: 100%;
-            padding: 0.85rem;
-            border: none;
-            border-radius: 5px;
-            background: #007bff;
-            color: white;
-            font-size: 1.1rem;
-            cursor: pointer;
-            transition: background 0.3s;
-        }
+        .auth-container input { width: 100%; padding: 0.75rem; margin-bottom: 1rem; border: 1px solid #ccc; border-radius: 5px; }
+        .auth-container button { width: 100%; padding: 0.85rem; border: none; border-radius: 5px; background: #007bff; color: white; font-size: 1.1rem; cursor: pointer; transition: background 0.3s; }
         .auth-container button:hover { background: #0056b3; }
         .auth-container button:disabled { background: #a0a0a0; cursor: not-allowed; }
         #auth-message { margin-top: 1rem; color: red; }
@@ -57,60 +33,82 @@
 
     <div id="footer-container"></div>
 
+    <!-- Firebase SDKs -->
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-auth.js"></script>
+
+    <!-- Firebase Initialization -->
+    <script src="firebase-init.js"></script>
+
     <script src="nav.js"></script>
     <script src="footer.js"></script>
     <script>
         document.getElementById('login-form').addEventListener('submit', function(event) {
-            event.preventDefault(); // Prevent actual form submission
+            event.preventDefault();
 
             const email = document.getElementById('email').value;
             const password = document.getElementById('password').value;
             const messageEl = document.getElementById('auth-message');
             const loginBtn = document.getElementById('login-btn');
 
-            // Basic validation
             if (!email || !password) {
                 messageEl.textContent = "Please fill in both fields.";
                 return;
             }
 
-            // --- Secure Login Flow ---
-            messageEl.textContent = "Securely logging in...";
+            messageEl.textContent = "Logging in...";
             messageEl.style.color = "#333";
             loginBtn.disabled = true;
-            loginBtn.textContent = "Please wait...";
 
-            fetch('/api/login', {
-                method: 'POST',
-                headers: {
-                    'Content-Type': 'application/json'
-                },
-                body: JSON.stringify({ email, password })
-            })
-            .then(response => response.json().then(data => ({ status: response.status, body: data })))
-            .then(({ status, body }) => {
-                if (status === 200) {
-                    // Store user info and redirect
-                    localStorage.setItem('userType', body.userType);
-                    localStorage.setItem('userEmail', email);
+            let firebaseUser;
+
+            // Step 1: Sign in with Firebase
+            firebase.auth().signInWithEmailAndPassword(email, password)
+                .then((userCredential) => {
+                    firebaseUser = userCredential.user;
+                    // Step 2: Get the ID token
+                    return firebaseUser.getIdToken();
+                })
+                .then(token => {
+                    // Step 3: Fetch user data from our server
+                    localStorage.setItem('firebaseIdToken', token); // Store token
+
+                    messageEl.textContent = "Fetching your details...";
+                    
+                    return fetch(`/api/user/${firebaseUser.uid}`, {
+                        headers: {
+                            'Authorization': `Bearer ${token}`
+                        }
+                    });
+                })
+                .then(response => {
+                    if (!response.ok) {
+                        throw new Error('Failed to fetch user data. Please try again.');
+                    }
+                    return response.json();
+                })
+                .then(userData => {
+                    // Step 4: Redirect based on userType
                     messageEl.textContent = 'Login Successful! Redirecting...';
                     messageEl.style.color = 'green';
-                    window.location.href = "/talent-dashboard.html";
-                } else {
-                    // Display error message
-                    messageEl.textContent = body.message || 'Login failed!';
+
+                    if (userData.userType === 'talent') {
+                        window.location.href = "/talent-dashboard.html";
+                    } else if (userData.userType === 'employer') {
+                        // We can create an employer-dashboard.html later
+                        window.location.href = "/index.html"; // For now, redirect to home
+                    } else {
+                        // Fallback
+                        window.location.href = "/index.html";
+                    }
+                })
+                .catch((error) => {
+                    console.error('Login process error:', error);
+                    messageEl.textContent = error.message; // Display more informative error
                     messageEl.style.color = 'red';
                     loginBtn.disabled = false;
                     loginBtn.textContent = 'Login';
-                }
-            })
-            .catch(error => {
-                console.error('Login error:', error);
-                messageEl.textContent = 'An error occurred. Please try again later.';
-                messageEl.style.color = 'red';
-                loginBtn.disabled = false;
-                loginBtn.textContent = 'Login';
-            });
+                });
         });
     </script>
 </body>

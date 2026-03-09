@@ -4,76 +4,46 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' https://i.pravatar.cc https://via.placeholder.com; style-src 'self' 'unsafe-inline'; script-src 'self';">
     <title>Talent Profile - Hunar Hub</title>
     <link rel="stylesheet" href="style.css">
     <style>
-        /* Profile Header */
-        .profile-header { display: flex; align-items: center; gap: 1.5rem; margin-bottom: 1.5rem; flex-wrap: wrap; }
-        .profile-pic { width: 120px; height: 120px; border-radius: 50%; object-fit: cover; }
-        .profile-name { font-size: 2rem; margin: 0; }
-        .verified-badge { color: #007bff; font-weight: bold; }
-        .rating-stars, .review-form-stars .star { color: #ffc107; font-size: 1.2rem; cursor: pointer; }
-        .action-buttons { margin-top: 1rem; display: flex; gap: 1rem; }
-        .contact-button, .book-now-button { display: inline-block; color: white !important; padding: 0.75rem 1.5rem; text-decoration: none; border-radius: 5px; font-weight: bold; text-align: center; cursor: pointer; }
-        .contact-button { background-color: #28a745; }
-        .book-now-button { background-color: #007bff; }
-
-        /* Details & Sections */
-        .profile-details { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem; margin-bottom: 2rem; }
-        .detail-item { background: #f9f9f9; padding: 1rem; border-radius: 8px; }
-        .detail-item h4 { margin-top: 0; }
-        .portfolio-section h3, .reviews-section h3, .review-form-section h3 { border-bottom: 2px solid #eee; padding-bottom: 0.5rem; margin-bottom: 1rem; }
-        .portfolio-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 1rem; }
-        .portfolio-grid img { width: 100%; height: 150px; object-fit: cover; border-radius: 8px; }
-        
-        /* Reviews */
-        .review-card { border: 1px solid #e0e0e0; padding: 1rem; border-radius: 8px; margin-bottom: 1rem; background: #fff; }
-        .review-header { display: flex; justify-content: space-between; }
-        .review-form-section { margin-top: 2rem; padding-top: 1.5rem; border-top: 2px solid #eee; }
-        #review-form textarea { width: 100%; padding: 0.5rem; border-radius: 5px; border: 1px solid #ccc; min-height: 80px; margin-bottom: 1rem; }
-        #review-form button { background: #007bff; color: white; padding: 0.75rem 1.5rem; border: none; border-radius: 5px; cursor: pointer; font-size: 1rem; }
-        
-        /* Booking Modal */
-        .modal { display: none; position: fixed; z-index: 1000; left: 0; top: 0; width: 100%; height: 100%; overflow: auto; background-color: rgba(0,0,0,0.5); }
-        .modal-content { background-color: #fefefe; margin: 10% auto; padding: 2rem; border-radius: 8px; width: 80%; max-width: 500px; }
-        .close-btn { color: #aaa; float: right; font-size: 28px; font-weight: bold; cursor: pointer; }
-        #booking-form label { display: block; margin: 1rem 0 0.5rem; }
-        #booking-form input, #booking-form textarea { width: 100%; padding: 0.75rem; border: 1px solid #ccc; border-radius: 5px; }
-        #booking-form button { margin-top: 1.5rem; width: 100%; background: #007bff; color: white; border: none; padding: 1rem; font-size: 1.1rem; }
+        /* ... existing styles ... */
+        /* Review Section Styles */
+        .reviews-summary { display: flex; align-items: center; gap: 1rem; margin-bottom: 1.5rem; }
+        .avg-rating { font-size: 2rem; font-weight: bold; }
+        .rating-stars { color: #ffc107; }
+        .review-card { border-bottom: 1px solid #eee; padding: 1rem 0; }
+        .review-card:last-child { border-bottom: none; }
+        .review-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.5rem; }
+        .review-author { font-weight: bold; }
     </style>
 </head>
 <body>
     <div id="nav-container"></div>
+    <main>
+        <div id="profile-container" class="profile-container" style="display: none;">
+            <!-- ... existing header, about, portfolio sections ... -->
 
-    <main id="profile-container">
-        <p>Loading profile...</p>
+            <!-- Reviews Section -->
+            <div class="profile-section">
+                <h3>What Employers Say</h3>
+                <div id="reviews-summary" class="reviews-summary"></div>
+                <div id="reviews-list"></div>
+            </div>
+
+            <!-- Booking Section -->
+            <div id="booking-section" class="profile-section" style="display: none;">
+                <h3>Interested in hiring?</h3>
+                <button id="request-booking-btn" class="btn">Request a Booking</button>
+            </div>
+        </div>
+        <p id="loading-message">Loading talent profile...</p>
     </main>
 
-    <div id="footer-container"></div>
-
     <!-- Booking Modal -->
-    <div id="booking-modal" class="modal">
-        <div class="modal-content">
-            <span class="close-btn">&times;</span>
-            <h3>Book Talent</h3>
-            <form id="booking-form">
-                <label for="job-description">Job Description:</label>
-                <textarea id="job-description" rows="4" placeholder="E.g., Need full makeup for a wedding event." required></textarea>
-                <label for="booking-date">Date:</label>
-                <input type="date" id="booking-date" required>
-                <label for="booking-time">Time:</label>
-                <input type="time" id="booking-time" required>
-                <button type="submit">Send Booking Request</button>
-                <p id="booking-message" style="margin-top: 1rem; color: green;"></p>
-            </form>
-        </div>
-    </div>
+    <div id="booking-modal" class="modal">...</div> 
 
+    <div id="footer-container"></div>
     <!-- Scripts -->
-    <script src="nav.js"></script>
-    <script src="footer.js"></script>
-    <script src="talent-profile.js"></script> <!-- All logic is now in this file -->
-
 </body>
 </html>

@@ -1,0 +1,148 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Messages - Hunar Hub</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .messaging-container {
+            display: flex;
+            height: calc(100vh - 120px); /* Full height minus nav/footer */
+            max-width: 1200px;
+            margin: 1rem auto;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            overflow: hidden;
+        }
+
+        /* Left column for conversation list */
+        .conversations-list {
+            width: 30%;
+            border-right: 1px solid #ddd;
+            overflow-y: auto;
+            background: #f9f9f9;
+        }
+        .conversation-item {
+            padding: 1rem;
+            cursor: pointer;
+            border-bottom: 1px solid #eee;
+        }
+        .conversation-item.active, .conversation-item:hover {
+            background-color: #e9ecef;
+        }
+        .conversation-item h4 {
+            margin: 0;
+            font-size: 1.1rem;
+        }
+
+        /* Right column for chat window */
+        .chat-window {
+            width: 70%;
+            display: flex;
+            flex-direction: column;
+        }
+        .chat-header {
+            padding: 1rem;
+            border-bottom: 1px solid #ddd;
+            background: #f9f9f9;
+        }
+         .chat-header h3 {
+            margin: 0;
+        }
+
+        .messages-display {
+            flex-grow: 1;
+            padding: 1rem;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+        }
+        .message {
+            padding: 0.5rem 1rem;
+            border-radius: 18px;
+            margin-bottom: 0.5rem;
+            max-width: 70%;
+            word-wrap: break-word;
+        }
+        .message.sent {
+            background-color: #007bff;
+            color: white;
+            align-self: flex-end;
+        }
+        .message.received {
+            background-color: #e9ecef;
+            color: #333;
+            align-self: flex-start;
+        }
+
+        .message-input-area {
+            border-top: 1px solid #ddd;
+            padding: 1rem;
+        }
+        .message-input-area form {
+            display: flex;
+        }
+        .message-input-area input {
+            flex-grow: 1;
+            padding: 0.75rem;
+            border: 1px solid #ccc;
+            border-radius: 20px;
+        }
+        .message-input-area button {
+            margin-left: 0.5rem;
+            border-radius: 50%;
+            width: 45px;
+            height: 45px;
+            border: none;
+            background: #007bff;
+            color: white;
+        }
+
+        #no-chat-selected {
+            text-align: center;
+            margin: auto;
+            color: #777;
+        }
+    </style>
+</head>
+<body>
+    <div id="nav-container"></div>
+
+    <main>
+        <div class="messaging-container">
+            <!-- Conversations List (Left Column) -->
+            <div class="conversations-list" id="conversations-list">
+                <!-- Dynamically populated -->
+            </div>
+
+            <!-- Chat Window (Right Column) -->
+            <div class="chat-window">
+                <div id="chat-header" class="chat-header" style="display: none;">
+                    <h3 id="chat-with-name"></h3>
+                </div>
+                <div class="messages-display" id="messages-display">
+                     <p id="no-chat-selected">Select a conversation to start chatting.</p>
+                </div>
+                <div id="message-input-area" class="message-input-area" style="display: none;">
+                    <form id="message-form">
+                        <input type="text" id="message-input" placeholder="Type a message..." autocomplete="off">
+                        <button type="submit">&#10148;</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <div id="footer-container"></div>
+
+    <!-- Firebase and other scripts -->
+    <script src="https://www.gstatic.com/firebasejs/8.6.8/firebase-app.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.6.8/firebase-auth.js"></script>
+    <script src="firebase-init.js"></script>
+    <script src="nav.js"></script>
+    <script src="footer.js"></script>
+    <script src="messages.js"></script>
+</body>
+</html>

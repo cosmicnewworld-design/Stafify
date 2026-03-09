@@ -1,0 +1,81 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Employer Dashboard - Hunar Hub</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        /* Main layout and cards */
+        .dashboard-container { max-width: 1200px; margin: 2rem auto; padding: 2rem; }
+        .dashboard-grid { display: grid; grid-template-columns: 2fr 1fr; gap: 2rem; }
+        .card { background: #fff; padding: 1.5rem; border-radius: 8px; box-shadow: 0 2px 4px rgba(0,0,0,0.1); }
+        .card h3 { margin-top: 0; border-bottom: 2px solid #eee; padding-bottom: 0.5rem; }
+
+        /* Talent Discovery */
+        .filter-controls { display: flex; gap: 1rem; margin-bottom: 1.5rem; }
+        #talent-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 1rem; }
+
+        /* Sent Bookings */
+        #sent-bookings-container { max-height: 500px; overflow-y: auto; }
+        .booking-card { border: 1px solid #e0e0e0; padding: 1rem; border-radius: 8px; margin-bottom: 1rem; }
+        .booking-status { font-weight: bold; padding: 0.25rem 0.5rem; border-radius: 4px; color: white; display: inline-block; }
+        .status-confirmed { background-color: #28a745; }
+        .review-btn { margin-top: 0.5rem; padding: 0.4rem 0.8rem; font-size: 0.9rem; }
+
+        /* Review Modal */
+        .modal { display: none; position: fixed; z-index: 1000; left: 0; top: 0; width: 100%; height: 100%; background-color: rgba(0,0,0,0.5); }
+        .modal-content { background-color: #fefefe; margin: 15% auto; padding: 25px; border-radius: 8px; width: 80%; max-width: 500px; }
+        .star-rating { margin-bottom: 1rem; }
+        .star-rating .star { font-size: 2rem; cursor: pointer; color: #ccc; }
+        .star-rating .star.selected, .star-rating .star:hover { color: #ffc107; }
+    </style>
+</head>
+<body>
+    <div id="nav-container"></div>
+    <main>
+        <div class="dashboard-container">
+            <h1>Employer Dashboard</h1>
+            <div class="dashboard-grid">
+                <!-- Left Column -->
+                <div>
+                    <div class="card"><h3>Discover Talent</h3>...</div>
+                </div>
+                <!-- Right Column -->
+                <div>
+                    <div class="card">
+                        <h3>My Sent Bookings</h3>
+                        <div id="sent-bookings-container"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Review Modal -->
+    <div id="review-modal" class="modal">
+        <div class="modal-content">
+            <span id="close-review-modal" class="close-btn">&times;</span>
+            <h3>Leave a Review</h3>
+            <form id="review-form">
+                <div class="star-rating" id="star-rating-input">
+                    <span class="star" data-value="1">&#9733;</span>
+                    <span class="star" data-value="2">&#9733;</span>
+                    <span class="star" data-value="3">&#9733;</span>
+                    <span class="star" data-value="4">&#9733;</span>
+                    <span class="star" data-value="5">&#9733;</span>
+                </div>
+                <input type="hidden" id="review-rating" value="0">
+                <label for="review-comment">Comment:</label>
+                <textarea id="review-comment" rows="4" placeholder="Share your experience..."></textarea>
+                <button type="submit" class="btn">Submit Review</button>
+                <p id="review-status" style="margin-top: 1rem;"></p>
+            </form>
+        </div>
+    </div>
+
+    <div id="footer-container"></div>
+    <!-- Scripts -->
+</body>
+</html>

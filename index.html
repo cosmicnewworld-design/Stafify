@@ -6,42 +6,78 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Hunar Hub - Find Local Talent in India</title>
     <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
 </head>
 <body>
     <div id="nav-container"></div>
 
-    <main>
-        <section class="hero">
-            <h2>Empowering India's Talent, Locally.</h2>
+    <!-- 1. Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1>Find the Skill, Build the Future.</h1>
+            <p class="tagline">Your one-stop platform to connect with skilled local professionals across India.</p>
             <div class="search-container">
-                <input type="text" id="skill-search-home" placeholder="Search for any skill (e.g., tailoring, makeup, plumbing)">
-                <button id="search-btn-home">Search</button>
+                <input type="text" id="skill-search-home" placeholder="Search for any skill (e.g., plumber, makeup artist, tutor)">
+                <button id="search-btn-home"><i class="fas fa-search"></i></button>
             </div>
-        </section>
+        </div>
+    </section>
 
-        <section class="featured-skills">
-            <h3>Popular Services</h3>
-            <div class="skills-grid">
-                <a href="skill-hub.html?search=tailoring" class="skill-card">Silayi (Tailoring)</a>
-                <a href="skill-hub.html?search=makeup" class="skill-card">Makeup Artist</a>
-                <a href="skill-hub.html?search=mehendi" class="skill-card">Mehendi Artist</a>
-                <a href="skill-hub.html?search=plumber" class="skill-card">Plumber</a>
-                <a href="skill-hub.html?search=electrician" class="skill-card">Electrician</a>
-                <a href="skill-hub.html?search=painter" class="skill-card">Painter</a>
+    <!-- 2. How It Works Section -->
+    <section class="how-it-works">
+        <h2>How It Works</h2>
+        <div class="steps-container">
+            <div class="step">
+                <div class="step-icon"><i class="fas fa-search"></i></div>
+                <h3>1. Search for a Skill</h3>
+                <p>Use our powerful search to find the exact talent you need in your local area.</p>
             </div>
-        </section>
-    </main>
+            <div class="step">
+                <div class="step-icon"><i class="fas fa-comments"></i></div>
+                <h3>2. Connect & Chat</h3>
+                <p>View profiles, read reviews, and chat directly with professionals on our platform.</p>
+            </div>
+            <div class="step">
+                <div class="step-icon"><i class="fas fa-calendar-check"></i></div>
+                <h3>3. Book with Confidence</h3>
+                <p>Request a booking and get your work done by a trusted and verified expert.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- 3. Featured Categories Section -->
+    <section class="featured-categories">
+        <h2>Explore by Category</h2>
+        <div class="categories-grid">
+            <div class="category-card"><i class="fas fa-home"></i><span>Home Services</span></div>
+            <div class="category-card"><i class="fas fa-paint-brush"></i><span>Creative & Arts</span></div>
+            <div class="category-card"><i class="fas fa-spa"></i><span>Beauty & Wellness</span></div>
+            <div class="category-card"><i class="fas fa-laptop-code"></i><span>Tech & Digital</span></div>
+            <div class="category-card"><i class="fas fa-chalkboard-teacher"></i><span>Tutoring</span></div>
+            <div class="category-card"><i class="fas fa-camera-retro"></i><span>Events</span></div>
+        </div>
+    </section>
+
+    <!-- 4. Call to Action (CTA) Section -->
+    <section class="cta">
+        <h2>Join Our Growing Community</h2>
+        <p>Whether you're a skilled professional looking for work or someone in need of a service, Hunar Hub is the place for you.</p>
+        <div class="cta-buttons">
+            <a href="/register.html?type=talent" class="btn btn-secondary">Register as Talent</a>
+            <a href="/discover.html" class="btn btn-primary">Find Talent Now</a>
+        </div>
+    </section>
 
     <div id="footer-container"></div>
-
+    
+    <!-- Scripts -->
     <script src="nav.js"></script>
     <script src="footer.js"></script>
     <script>
+        // Redirect search to discover page
         document.getElementById('search-btn-home').addEventListener('click', () => {
             const query = document.getElementById('skill-search-home').value;
-            if (query) {
-                window.location.href = `skill-hub.html?search=${encodeURIComponent(query)}`;
-            }
+            window.location.href = `/discover.html?search=${encodeURIComponent(query)}`;
         });
     </script>
 </body>
